@@ -1,14 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Activities and Assignments</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- PIXEL FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
   <style>
     /* BLUE RETRO GRID BACKGROUND */
     body {
       background-color: #0d2b52;
-      background-image: 
+      background-image:
         linear-gradient(rgba(255, 214, 10, 0.12) 2px, transparent 2px),
         linear-gradient(90deg, rgba(255, 214, 10, 0.12) 2px, transparent 2px);
       background-size: 32px 32px;
@@ -145,8 +150,53 @@
       transform: translate(2px, 2px);
       box-shadow: 2px 2px 0px #000814;
     }
+
+    /* PDF DISPLAY */
+    .pdf-viewer {
+      width: 100%;
+      height: 500px;
+      border: 4px solid #ffd60a;
+      box-shadow: 4px 4px 0px #000814;
+      background-color: #ffffff;
+      margin-top: 15px;
+      box-sizing: border-box;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 12px;
+      }
+
+      .pixel-header {
+        font-size: 10px;
+        padding: 14px;
+      }
+
+      .pixel-navbar {
+        width: 100%;
+      }
+
+      .pixel-btn {
+        font-size: 8px;
+        width: 100%;
+      }
+
+      .pixel-window {
+        padding: 18px;
+      }
+
+      h2 {
+        font-size: 11px;
+      }
+
+      .pdf-viewer {
+        height: 400px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <!-- TOP PIXEL TITLE BANNER -->
@@ -155,17 +205,24 @@
   <!-- PIXEL NAV BAR -->
   <nav class="pixel-navbar">
     <button class="pixel-btn active" onclick="openTab('pc', this)">PC Assembly Session</button>
+
     <button class="pixel-btn" onclick="openTab('vid', this)">Assignment 1: NALI Video 2026</button>
+
     <button class="pixel-btn" onclick="openTab('poster', this)">Assignment 2: Industry Talk 1.0 Poster</button>
+
+    <button class="pixel-btn" onclick="openTab('report', this)">Assignment 3: Industry Talk 3.0 Academic Report</button>
+
+    <button class="pixel-btn" onclick="openTab('newsletter', this)">Assignment 4: Industry Talk 4.0 Newsletter</button>
   </nav>
 
   <!-- CONTENT AREA -->
   <div class="pixel-window">
-    
+
     <!-- TAB 1: PC ASSEMBLY SESSION -->
     <div id="pc" class="tab-content">
       <h2>PC Assembly Session</h2>
       <p>Hands-on lab session assembling computer hardware components from scratch.</p>
+
       <div class="photo-grid">
         <img src="pc-session1.jpeg" alt="PC Assembly Photo 1" class="pixel-media wide-photo">
         <img src="pc-session2.jpeg" alt="PC Assembly Photo 2" class="pixel-media">
@@ -177,20 +234,58 @@
     <div id="vid" class="tab-content" style="display: none;">
       <h2>Assignment 1: NALI Video 2026</h2>
       <p>Click the preview image or button below to watch my group's NALI 2026 video on YouTube.</p>
-      
-      <!-- PASTE YOUR YOUTUBE LINK IN BOTH PLACES BELOW -->
-      <a href="PASTE_YOUR_YOUTUBE_LINK_HERE" target="_blank">
+
+      <a href="PASTE_YOUR_YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer">
         <img src="video-thumb.png" alt="Watch NALI Video 2026 on YouTube" class="pixel-media">
       </a>
-      <a href="PASTE_YOUR_YOUTUBE_LINK_HERE" target="_blank" class="pixel-link">▶ Watch on YouTube</a>
+
+      <a href="https://youtu.be/abY9_BGBcJ8?si=6R6iukRxVV9enAzy" target="_blank" rel="noopener noreferrer" class="pixel-link">▶ Watch on YouTube</a>
     </div>
 
     <!-- TAB 3: ASSIGNMENT 2: INDUSTRY TALK 1.0 POSTER -->
     <div id="poster" class="tab-content" style="display: none;">
       <h2>Assignment 2: Industry Talk 1.0 Poster</h2>
-      <p>My groups's poster created for Industry Talk 1.0.</p>
-      <iframe src="assignment2.pdf" class="pixel-media" style="height: 500px; max-height: 500px; background-color: #fff;" title="Industry Talk 1.0 Poster PDF"></iframe>
-      <a href="assignment2.pdf" target="_blank" class="pixel-link">Open Full PDF</a>
+      <p>Poster created for Industry Talk 1.0.</p>
+
+      <iframe
+        src="assignment2.pdf"
+        class="pdf-viewer"
+        title="Industry Talk 1.0 Poster PDF">
+      </iframe>
+
+      <a href="assignment2.pdf" target="_blank" rel="noopener noreferrer" class="pixel-link">Open Full PDF</a>
+    </div>
+
+    <!-- TAB 4: ASSIGNMENT 3: INDUSTRY TALK 3.0 ACADEMIC REPORT -->
+    <div id="report" class="tab-content" style="display: none;">
+      <h2>Assignment 3: Industry Talk 3.0 Academic Report</h2>
+      <p>Academic report based on Industry Talk 3.0.</p>
+
+      <iframe
+        src="assignment3-report.pdf"
+        class="pdf-viewer"
+        title="Industry Talk 3.0 Academic Report PDF">
+      </iframe>
+
+      <a href="assignment3-report.pdf" target="_blank" rel="noopener noreferrer" class="pixel-link">
+        Open Full Report
+      </a>
+    </div>
+
+    <!-- TAB 5: ASSIGNMENT 4: INDUSTRY TALK 4.0 NEWSLETTER -->
+    <div id="newsletter" class="tab-content" style="display: none;">
+      <h2>Assignment 4: Industry Talk 4.0 Newsletter</h2>
+      <p>Newsletter highlighting the key topics and insights from Industry Talk 4.0.</p>
+
+      <iframe
+        src="assignment4-newsletter.pdf"
+        class="pdf-viewer"
+        title="Industry Talk 4.0 Newsletter PDF">
+      </iframe>
+
+      <a href="assignment4-newsletter.pdf" target="_blank" rel="noopener noreferrer" class="pixel-link">
+        Open Full Newsletter
+      </a>
     </div>
 
   </div>
@@ -198,8 +293,14 @@
   <!-- TAB SWITCHING SCRIPT -->
   <script>
     function openTab(tabId, clickedButton) {
-      document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
-      document.querySelectorAll('.pixel-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.style.display = 'none';
+      });
+
+      document.querySelectorAll('.pixel-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
       document.getElementById(tabId).style.display = 'block';
       clickedButton.classList.add('active');
     }
@@ -207,3 +308,4 @@
 
 </body>
 </html>
+
